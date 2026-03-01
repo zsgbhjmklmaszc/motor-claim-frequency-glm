@@ -1,23 +1,53 @@
 # Motor Insurance Claim Frequency Modelling (Poisson GLM)
 
-This project develops a Poisson GLM to predict motor insurance claim frequency using policy exposure.
+This project develops and validates a Poisson GLM to model motor insurance claim frequency using policy-level exposure.
 
-## Model Structure
-- Poisson regression (log link)
+The model was built as part of ACST8083 (Actuarial Statistics) and applied to a portfolio of ~600,000 policies.
+
+---
+
+## Project Objective
+
+Estimate claim frequency λ(x) under a Poisson regression framework:
+
+Ni ~ Poisson(vi λ(xi))
+
+where:
+- vi = exposure
+- λ(x) = risk function of policy characteristics
+
+---
+
+## Model Specification
+
+- Canonical log-link Poisson GLM
 - Offset: log(exposure)
-- Linear + quadratic predictors
-- Backward selection (p < 0.05)
+- Linear predictors: weight, distance, driver age, car age, gender
+- Quadratic terms tested
+- Backward variable selection (α = 0.05)
 - Model comparison: Likelihood Ratio Test
-- Validation: 10-fold cross-validation
+- Model validation: 10-fold cross-validation
 
-## Key Findings
-Model 2 demonstrated statistically significant improvement under the likelihood ratio test and achieved slightly lower cross-validation error. The model balances predictive accuracy with structural complexity.
+---
 
-## Data
+## Key Results
+
+Model 2 (including selected quadratic terms):
+
+- Demonstrated statistically significant improvement via LRT
+- Achieved slightly lower cross-validation error
+- Balanced predictive accuracy with structural complexity
+
+---
+
+## Reproducibility
+
 Dataset not included due to academic use restrictions.
 
-To run:
-1. Place dataset in /data
-2. Run in R:
+To run locally:
+
+1. Place dataset in `/data`
+2. Run:
+
 ```r
 source("run_all.R")
