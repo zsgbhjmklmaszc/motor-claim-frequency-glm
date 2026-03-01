@@ -1,0 +1,11 @@
+# Data (do not commit datasets)
+data/*.csv
+data/*.xlsx
+
+# R outputs
+.Rhistory
+.RData
+.Rproj.user/
+
+# Generated output (optional)
+# output/*
